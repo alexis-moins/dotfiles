@@ -4,6 +4,13 @@ not status is-interactive && exit 0
 # Vi key bindings (required for -M insert binds in fish_user_key_bindings)
 fish_vi_key_bindings
 
+# Secours si conf.d/env.fish n'a pas mis brew sur le PATH (session bureau).
+# Doit précéder starship / zoxide / tv, sinon leur init est ignoré.
+if not command -q brew
+    set --local DOT_LINUXBREW '/home/linuxbrew/.linuxbrew'
+    test -x $DOT_LINUXBREW/bin/brew && $DOT_LINUXBREW/bin/brew shellenv fish | source
+end
+
 # Use sarship prompt
 type -qf starship && starship init fish | source
 
@@ -16,17 +23,6 @@ fish_config theme choose "rose-pine-moon"
 
 function setx -a name value
     set --global --export $name $value
-end
-
-#
-# Homebrew
-#
-# Sur macOS /home est un automount autofs : le moindre stat y coûte ~20 ms.
-# conf.d/env.fish a déjà mis en place /opt/homebrew le cas échéant, donc on ne
-# sonde linuxbrew que si aucun brew n'a été trouvé.
-if not command -q brew
-    set --local DOT_LINUXBREW '/home/linuxbrew/.linuxbrew'
-    test -f $DOT_LINUXBREW/bin/brew && $DOT_LINUXBREW/bin/brew shellenv fish | source
 end
 
 setx XDG_CONFIG_HOME "$HOME/.config"

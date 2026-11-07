@@ -13,8 +13,13 @@
 # /opt/homebrew/bin n'est dans aucun /etc/paths* : il ne tenait auparavant
 # que par la variable universelle fish_user_paths.
 #
+# conf.d est lu avant config.fish. Un Ghostty lancé depuis le bureau Ubuntu
+# n'hérite pas de /home/linuxbrew/.linuxbrew/bin : sans ce bloc, starship,
+# zoxide et le reste des outils brew sont introuvables au moment de leur init.
 if test -x /opt/homebrew/bin/brew
     /opt/homebrew/bin/brew shellenv fish | source
+else if test -x /home/linuxbrew/.linuxbrew/bin/brew
+    /home/linuxbrew/.linuxbrew/bin/brew shellenv fish | source
 end
 
 set -gx EDITOR nvim
