@@ -50,7 +50,7 @@
     keepBackup = false
 
 [rerere]
-    enabled = true
+    enabled = false
 
 [branch]
     sort = -committerdate
