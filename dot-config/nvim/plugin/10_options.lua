@@ -1,37 +1,22 @@
--- Use `<Space>` as <Leader> key
 vim.g.mapleader = " "
 
 -- Wait undefinitely for keymaps
-vim.o.timeout = false
+-- vim.o.timeout = false
 
-vim.o.switchbuf = "usetab" -- Use already opened buffers when switching
+-- Use already opened buffers when switching
+vim.o.switchbuf = "usetab"
 
--- Enable persistent undo
 vim.o.undofile = true
-
--- Disable swapfiles
-
 vim.o.swapfile = false
-vim.o.shada = "'100,<50,s10,:1000,/100,@100,h" -- Limit ShaDa file (for startup)
 
--- Keep at least 8 lines above/below the cursor
 vim.o.scrolloff = 8
-
--- Keep at least 8 columns to the left/right of the cursor
 vim.o.sidescrolloff = 8
-
--- Enable all filetype plugins and syntax (if not enabled, for better startup)
-vim.cmd("filetype plugin indent on")
-
-if vim.fn.exists("syntax_on") ~= 1 then
-    vim.cmd("syntax enable")
-end
 
 -- Draw column on the right of maximum width
 vim.o.colorcolumn = "+1"
 
 -- Enable current line highlighting
-vim.o.cursorline = true
+-- vim.o.cursorline = true
 
 -- Don't visually wrap lines (toggle with \w)
 vim.o.wrap = false
@@ -52,22 +37,22 @@ vim.o.laststatus = 0
 vim.o.statusline = " "
 
 -- Set the content of the window bar
-vim.o.winbar = "%= %#Comment# %t%m "
+vim.o.winbar = "%=%r%m %t"
 
 -- Show helpful text indicators (toggle with \l)
 vim.o.list = true
 
 -- Don't show line numbers (toggle with \n)
-vim.o.number = false
+-- vim.o.number = false
 
 -- Don't show cursor coordinates
-vim.o.ruler = false
+-- vim.o.ruler = false
 
 -- Don't show mode in command line
-vim.o.showmode = false
+-- vim.o.showmode = false
 
 -- Never show commands
-vim.o.showcmd = false
+-- vim.o.showcmd = false
 
 -- Completely hide the command-line unless it is being used (EXPERIMENTAL)
 -- vim.o.cmdheight = 0
@@ -80,10 +65,7 @@ vim.o.shortmess = "CFOSWIaco"
 -- Always show signcolumn (less flicker)
 vim.o.signcolumn = "yes"
 
--- Horizontal splits will be below
 vim.o.splitbelow = true
-
--- Vertical splits will be to the right
 vim.o.splitright = true
 
 -- Reduce scroll during window split
@@ -101,14 +83,14 @@ vim.opt.fillchars = { eob = " ", foldclose = "›", foldsep = " ", diff = "╱" 
 -- Symbols used in list mode
 vim.opt.listchars = { extends = "…", nbsp = "␣", precedes = "…", tab = "· ", trail = "—" }
 
--- Folds (see `:h fold-commands`, `:h zM`, `:h zR`, `:h zA`, `:h zj`)
-vim.o.foldlevel = 10        -- Fold nothing by default; set to 0 or 1 to fold
-vim.o.foldmethod = "indent" -- Fold based on indent level
-vim.o.foldnestmax = 10      -- Limit number of fold levels
-vim.o.foldtext = ""         -- Show text under fold with its highlighting
+-- -- Folds (see `:h fold-commands`, `:h zM`, `:h zR`, `:h zA`, `:h zj`)
+-- vim.o.foldlevel = 10        -- Fold nothing by default; set to 0 or 1 to fold
+-- vim.o.foldmethod = "indent" -- Fold based on indent level
+-- vim.o.foldnestmax = 10      -- Limit number of fold levels
+-- vim.o.foldtext = ""         -- Show text under fold with its highlighting
 
 -- List of directories to search with :find, :sfind, :tabfind...
-vim.o.path = ".,,**"
+vim.opt.path:append("**")
 
 vim.o.formatoptions = "rqnl1j" -- Improve comment editing
 
@@ -240,3 +222,5 @@ local diagnostic_opts = {
 }
 
 vim.diagnostic.config(diagnostic_opts)
+
+vim.cmd [[hi! link StatusLine NonText]]
