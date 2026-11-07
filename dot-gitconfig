@@ -86,9 +86,8 @@
 
     ignore = !git rm -r --cached . && git add --all
 
-[format]
-    ; Pretty format used for the log command
-    pretty = format:%C(yellow)%h %C(reset)[%C(red)%an%C(reset), %C(green)%cr%C(reset)] %C(reset)%<(100,trunc)%s
+[log]
+    date = relative
 
 [push]
     autoSetupRemote = true
