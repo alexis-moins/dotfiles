@@ -3,55 +3,55 @@
 require("mini.bracketed").setup()
 require("mini.git").setup()
 
-local clue = require("mini.clue")
+-- local clue = require("mini.clue")
 
-clue.setup({
-	triggers = {
-		-- Leader triggers
-		{ mode = { "n", "x" }, keys = "<Leader>" },
-
-		-- `[` and `]` keys
-		{ mode = "n", keys = "[" },
-		{ mode = "n", keys = "]" },
-
-		-- Built-in completion
-		{ mode = "i", keys = "<C-x>" },
-
-		-- `g` key
-		{ mode = { "n", "x" }, keys = "g" },
-
-		-- Marks
-		{ mode = { "n", "x" }, keys = "'" },
-		{ mode = { "n", "x" }, keys = "`" },
-
-		-- Registers
-		{ mode = { "n", "x" }, keys = '"' },
-		{ mode = { "i", "c" }, keys = "<C-r>" },
-
-		-- Window commands
-		{ mode = "n", keys = "<C-w>" },
-
-		-- `z` key
-		{ mode = { "n", "x" }, keys = "z" },
-	},
-
-	clues = {
-		{ mode = "n", keys = "<Leader>b", desc = "+Buffers" },
-		{ mode = "n", keys = "<Leader>f", desc = "+Pickers" },
-		{ mode = "n", keys = "gr", desc = "+LSP" },
-	},
-})
+-- clue.setup({
+-- 	triggers = {
+-- 		-- Leader triggers
+-- 		{ mode = { "n", "x" }, keys = "<Leader>" },
+--
+-- 		-- `[` and `]` keys
+-- 		{ mode = "n", keys = "[" },
+-- 		{ mode = "n", keys = "]" },
+--
+-- 		-- Built-in completion
+-- 		{ mode = "i", keys = "<C-x>" },
+--
+-- 		-- `g` key
+-- 		{ mode = { "n", "x" }, keys = "g" },
+--
+-- 		-- Marks
+-- 		{ mode = { "n", "x" }, keys = "'" },
+-- 		{ mode = { "n", "x" }, keys = "`" },
+--
+-- 		-- Registers
+-- 		{ mode = { "n", "x" }, keys = '"' },
+-- 		{ mode = { "i", "c" }, keys = "<C-r>" },
+--
+-- 		-- Window commands
+-- 		{ mode = "n", keys = "<C-w>" },
+--
+-- 		-- `z` key
+-- 		{ mode = { "n", "x" }, keys = "z" },
+-- 	},
+--
+-- 	clues = {
+-- 		{ mode = "n", keys = "<Leader>b", desc = "+Buffers" },
+-- 		{ mode = "n", keys = "<Leader>f", desc = "+Pickers" },
+-- 		{ mode = "n", keys = "gr", desc = "+LSP" },
+-- 	},
+-- })
 
 -- Cmdline ====================================================================
 
-require("mini.cmdline").setup()
+-- require("mini.cmdline").setup()
 
 -- Hues =======================================================================
 
 require("mini.hues")
 
 -- -- Once mini.hues is installed, we can set the colorscheme (which depends on it)
-vim.cmd("colorscheme rose-pine-moon")
+-- vim.cmd("colorscheme rose-pine-moon")
 
 -- Icons ======================================================================
 
@@ -203,6 +203,9 @@ require("mini.diff").setup({
 -- File Explorer ==============================================================
 
 require("mini.files").setup({
+    content = {
+        prefix = function() end
+    },
 	mappings = {
 		go_in_plus = "<CR>",
 	},
@@ -280,8 +283,8 @@ end
 
 -- Splitjoin ==================================================================
 
-require("mini.splitjoin").setup()
+-- require("mini.splitjoin").setup()
 
 -- Input ======================================================================
 
-require("mini.input").setup()
+-- require("mini.input").setup()

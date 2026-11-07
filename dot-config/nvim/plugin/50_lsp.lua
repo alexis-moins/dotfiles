@@ -14,7 +14,7 @@ vim.lsp.enable({
 })
 
 -- Enable codelens
-vim.lsp.codelens.enable()
+-- vim.lsp.codelens.enable()
 
 -- Mason ======================================================================
 

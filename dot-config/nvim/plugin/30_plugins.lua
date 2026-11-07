@@ -3,9 +3,11 @@ local function gh(x) return 'https://github.com/' .. x end
 vim.pack.add({
     -- mini
     gh("nvim-mini/mini.hues"),
+    gh("nvim-mini/mini.colors"),
+
     -- gh("nvim-mini/mini.icons"),
-    gh("nvim-mini/mini.notify"),
-    gh("nvim-mini/mini.clue"),
+    -- gh("nvim-mini/mini.notify"),
+    -- gh("nvim-mini/mini.clue"),
     gh("nvim-mini/mini-git"),
     gh("nvim-mini/mini.extra"),
     gh("nvim-mini/mini.ai"),
@@ -19,9 +21,11 @@ vim.pack.add({
     gh("nvim-mini/mini.pairs"),
     gh("nvim-mini/mini.pick"),
     gh("nvim-mini/mini.surround"),
-    gh("nvim-mini/mini.splitjoin"),
-    gh("nvim-mini/mini.cmdline"),
-    gh("nvim-mini/mini.input"),
+    -- gh("nvim-mini/mini.splitjoin"),
+    -- gh("nvim-mini/mini.cmdline"),
+    -- gh("nvim-mini/mini.input"),
+
+    gh('hardselius/warlock'),
 
     -- lsp
     gh("neovim/nvim-lspconfig"),
@@ -41,8 +45,8 @@ vim.pack.add({
     },
 
     -- colorscheme
-    {
-        src = gh('rose-pine/neovim'),
-        name = 'rose-pine'
-    }
+    -- {
+    --     src = gh('rose-pine/neovim'),
+    --     name = 'rose-pine'
+    -- }
 })

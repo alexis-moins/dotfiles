@@ -1,15 +1,6 @@
--- vim: fdm=marker fdl=0 fdls=0
---
--- ┌─────────────────┐
--- │ Custom mappings │
--- └─────────────────┘
---
--- This file contains definitions of custom general and Leader mappings.
-
--- General ====================================================================
-
--- Use this section to add custom general mappings. See `:h vim.keymap.set()`.
-local map = Config.map
+local map = function(mode, lhs, rhs, desc)
+    vim.keymap.set(mode, lhs, rhs, { desc = desc })
+end
 
 map("i", "jk", "<Esc>", "Leave insert mode")
 map("n", "<C-E>", "<C-^>", "Edit alternate file")
@@ -104,11 +95,14 @@ map("n", "<Leader>fh", "<Cmd>Pick help<CR>", "Find help")
 
 map("n", "z=", "<Cmd>Pick spellsuggest<CR>", "Find spelling")
 
+-- map("n", "-", "<Cmd>edit %:p:h<CR>", "Open file explorer")
+-- map("n", "+", "<Cmd>edit .<CR>", "Open file explorer (cwd)")
+
 map("n", "-", "<Cmd>lua MiniFiles.open(vim.fn.expand('%'))<CR>", "Open file explorer")
 map("n", "+", "<Cmd>lua MiniFiles.open()<CR>", "Open file explorer (cwd)")
 
 map("n", "=", "<Cmd>lua require('conform').format()<CR>", "Format file")
 
-map("n", "<Leader>gu", "<Cmd>Pick git_files scope='modified'<CR>", "Find unstaged files")
-map("n", "<Leader>gs", "<Cmd>Pick git_files scope='staged'<CR>", "Find staged files")
-map("n", "<Leader>gU", "<Cmd>Pick git_files scope='untracked'<CR>", "Find untracked files")
+-- map("n", "<Leader>gu", "<Cmd>Pick git_files scope='modified'<CR>", "Find unstaged files")
+-- map("n", "<Leader>gs", "<Cmd>Pick git_files scope='staged'<CR>", "Find staged files")
+-- map("n", "<Leader>gU", "<Cmd>Pick git_files scope='untracked'<CR>", "Find untracked files")
