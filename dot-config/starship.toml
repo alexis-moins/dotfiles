@@ -1,19 +1,12 @@
 format = """
-$directory\
-$git_branch\
-$git_state\
 $git_status\
+$git_state\
 $character
 """
 
 right_format = """
-$python\
-$nodejs\
-$ocaml\
-$rust\
-$elixir\
-$golang\
-$cmd_duration\
+$directory\
+$git_branch\
 $jobs\
 """
 
@@ -23,7 +16,7 @@ $jobs\
 # Palettes
 #
 
-palette = "rose-pine-moon"
+palette = "neovim"
 
 [palettes.rose-pine-moon]
 overlay = '#393552'
@@ -43,15 +36,25 @@ pine = '#286983'
 foam = '#56949f'
 iris = '#907aa9'
 
+[palettes.neovim]
+white = '#e0e2ea'
+red = '#ffc0b9'
+green = '#b3f6c0'
+yellow = '#fce094'
+blue = '#a6dbff'
+magenta = '#ffcaff'
+cyan = '#8cf8f7'
+# palette = '#eef1f8'
+
 #
 # Left components
 #
 
 [directory]
-format = "[](fg:overlay)[ $path ]($style)[](fg:overlay)"
-style = "bg:overlay fg:pine"
+format = "[$path]($style)"
+style = "fg:white"
 truncation_length = 2
-truncation_symbol = "…/"
+truncation_symbol = "…"
 
 [directory.substitutions]
 Documents = "󰈙"
@@ -60,8 +63,8 @@ Music = " "
 Pictures = " "
 
 [git_branch]
-format = " [](fg:overlay)[ $symbol $branch ]($style)[](fg:overlay)"
-style = "bg:overlay fg:foam"
+format = " [ $branch ]($style)"
+style = "fg:black bg:green"
 symbol = ""
 
 [git_state]
@@ -69,25 +72,25 @@ format = " [](fg:overlay)[ $state( $progress_count/$progress_total) ]($style)
 style = "bg:overlay fg:gold"
 
 [git_status]
-style = "bg:overlay fg:love"
-format = ' [](fg:overlay)[( $all_status)( $ahead_behind) ]($style)[](fg:overlay)'
-up_to_date = '[✓](bg:overlay fg:iris)'
-untracked = '[…${count}](style)'
-stashed = '[≡${count}](bg:overlay fg:iris)'
-modified = '[~${count}](bg:overlay fg:gold)'
-renamed = '[*${count}](bg:overlay fg:iris)'
-deleted = '[-${count}](style)'
-staged = '[+${count}](bg:overlay fg:foam)'
-ahead = '[↑${count}](bg:overlay fg:pine)'
+format = ' [($all_status)( $ahead_behind)]($style)'
+style = "fg:#9b9ea4"
+# up_to_date = '[✓](bg:overlay fg:iris)'
+untracked = '…${count}'
+stashed = '#${count}'
+modified = '~${count}'
+renamed = '*${count}'
+deleted = '-${count}'
+staged = '[+${count}](fg:green)'
+ahead = '[↑${count}](fg:pine)'
 diverged = '[↑${ahead_count}](bg:overlay fg:foam)[↓${behind_count}](bg:overlay fg:rose)'
 behind = '[↓${count}](bg:overlay fg:rose)'
 
 [character]
 # ❯ or ➜
-success_symbol = " [➜](fg:white)"
-error_symbol = " [➜](fg:love)"
-vimcmd_symbol = " [➜](fg:gold)"
-vimcmd_visual_symbol = " [➜](fg:iris)"
+success_symbol = " [\\$](fg:white)"
+error_symbol = " [\\$](fg:white)"
+vimcmd_symbol = " [:](fg:white)"
+vimcmd_visual_symbol = " [:](fg:white)"
 
 #
 # Right components
@@ -99,10 +102,11 @@ style = "bg:overlay fg:love"
 min_time = 3_000
 
 [jobs]
-format = " [](fg:overlay)[ $symbol $number ]($style)[](fg:overlay)"
-style = "bg:overlay fg:iris"
+format = " [$symbol$number]($style)"
+style = "fg:#9b9ea4"
 number_threshold = 1
-symbol = "⟲"
+# symbol = "⟲"
+symbol = "^"
 
 [time]
 disabled = false

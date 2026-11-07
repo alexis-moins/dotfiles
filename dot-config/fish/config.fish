@@ -19,7 +19,48 @@ type -qf zoxide && zoxide init fish | source
 
 type -qf tv && tv init fish | source
 
-fish_config theme choose "rose-pine-moon"
+# Ligne de commande : #e0e2ea, commandes en #b3f6c0.
+set -l plain e0e2ea
+for var in \
+        fish_color_autosuggestion \
+        fish_color_cancel \
+        fish_color_comment \
+        fish_color_cwd \
+        fish_color_cwd_root \
+        fish_color_end \
+        fish_color_error \
+        fish_color_escape \
+        fish_color_gray \
+        fish_color_history_current \
+        fish_color_host \
+        fish_color_host_remote \
+        fish_color_keyword \
+        fish_color_normal \
+        fish_color_operator \
+        fish_color_option \
+        fish_color_param \
+        fish_color_quote \
+        fish_color_redirection \
+        fish_color_status \
+        fish_color_user \
+        fish_pager_color_completion \
+        fish_pager_color_description \
+        fish_pager_color_prefix \
+        fish_pager_color_progress \
+        fish_pager_color_secondary_completion \
+        fish_pager_color_secondary_description \
+        fish_pager_color_secondary_prefix \
+        fish_pager_color_selected_completion \
+        fish_pager_color_selected_description \
+        fish_pager_color_selected_prefix
+    set -g $var $plain
+end
+set -g fish_color_command b3f6c0
+set -g fish_color_selection --reverse
+set -g fish_color_search_match --reverse
+set -g fish_pager_color_background
+set -g fish_pager_color_secondary_background
+set -g fish_pager_color_selected_background --reverse
 
 function setx -a name value
     set --global --export $name $value
