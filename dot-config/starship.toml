@@ -1,6 +1,7 @@
 format = """
 $git_status\
 $git_state\
+$ocaml\
 $character
 """
 
@@ -133,8 +134,7 @@ disabled = false
 symbol = "󰎙 "
 
 [ocaml]
-format = '$switch_indicator[$switch_name-$version ]($style)'
-global_switch_indicator = '#'
+format = ' [($version )(\($switch_indicator$switch_name\) )]($style)'
 style = "green"
 
 [rust]

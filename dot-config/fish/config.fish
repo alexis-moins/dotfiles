@@ -171,3 +171,5 @@ abbr --add gS 'git status'
 # repassent devant les fish_add_path ci-dessus, plutôt qu'un second
 # `mise activate` complet.
 functions -q __mise_env_eval && __mise_env_eval
+
+eval (opam env)

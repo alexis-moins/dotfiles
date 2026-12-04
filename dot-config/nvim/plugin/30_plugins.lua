@@ -4,6 +4,7 @@ vim.pack.add({
     -- mini
     gh("nvim-mini/mini.hues"),
     gh("nvim-mini/mini.colors"),
+    gh("chriskempson/base16-vim"),
 
     -- gh("nvim-mini/mini.icons"),
     -- gh("nvim-mini/mini.notify"),
