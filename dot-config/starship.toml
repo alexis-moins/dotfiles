@@ -38,14 +38,15 @@ foam = '#56949f'
 iris = '#907aa9'
 
 [palettes.neovim]
-white = '#e0e2ea'
-red = '#ffc0b9'
-green = '#b3f6c0'
-yellow = '#fce094'
-blue = '#a6dbff'
-magenta = '#ffcaff'
-cyan = '#8cf8f7'
-# palette = '#eef1f8'
+white = '#c2c2c2'
+red = '#e3968e'
+green = '#8cd69a'
+yellow = '#d8bc71'
+blue = '#7fb8df'
+magenta = '#8e8e8e'
+cyan = '#6bd2d1'
+grey = '#787878'
+# bg = '#101010'
 
 #
 # Left components
@@ -65,7 +66,7 @@ Pictures = " "
 
 [git_branch]
 format = " [ $branch ]($style)"
-style = "fg:black bg:green"
+style = "fg:#101010 bg:green"
 symbol = ""
 
 [git_state]
@@ -74,7 +75,7 @@ style = "bg:overlay fg:gold"
 
 [git_status]
 format = ' [($all_status)( $ahead_behind)]($style)'
-style = "fg:#9b9ea4"
+style = "fg:grey"
 # up_to_date = '[✓](bg:overlay fg:iris)'
 untracked = '…${count}'
 stashed = '#${count}'
@@ -104,7 +105,7 @@ min_time = 3_000
 
 [jobs]
 format = " [$symbol$number]($style)"
-style = "fg:#9b9ea4"
+style = "fg:grey"
 number_threshold = 1
 # symbol = "⟲"
 symbol = "^"

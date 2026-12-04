@@ -216,7 +216,7 @@ local diagnostic_opts = {
     virtual_text = false,
 
     -- Don't update diagnostics when typing
-    update_in_insert = false,
+    update_in_insert = true,
 }
 
 vim.diagnostic.config(diagnostic_opts)
