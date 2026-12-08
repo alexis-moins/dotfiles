@@ -19,8 +19,8 @@ type -qf zoxide && zoxide init fish | source
 
 type -qf tv && tv init fish | source
 
-# Ligne de commande : #e0e2ea, commandes en #b3f6c0.
-set -l plain e0e2ea
+# Ligne de commande : #c2c2c2, commandes en #ffffff.
+set -l plain c2c2c2
 for var in \
         fish_color_autosuggestion \
         fish_color_cancel \
@@ -55,7 +55,7 @@ for var in \
         fish_pager_color_selected_prefix
     set -g $var $plain
 end
-set -g fish_color_command b3f6c0
+set -g fish_color_command ffffff
 set -g fish_color_selection --reverse
 set -g fish_color_search_match --reverse
 set -g fish_pager_color_background

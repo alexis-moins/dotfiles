@@ -1,7 +1,7 @@
 -- Brackets ===================================================================
 
-require("mini.bracketed").setup()
-require("mini.git").setup()
+-- require("mini.bracketed").setup()
+-- require("mini.git").setup()
 
 -- local clue = require("mini.clue")
 
@@ -48,7 +48,7 @@ require("mini.git").setup()
 
 -- Hues =======================================================================
 
-require("mini.hues")
+-- require("mini.hues")
 
 -- -- Once mini.hues is installed, we can set the colorscheme (which depends on it)
 -- vim.cmd("colorscheme rose-pine-moon")
@@ -193,19 +193,21 @@ vim.lsp.config("*", { capabilities = MiniCompletion.get_lsp_capabilities() })
 
 -- Diff =======================================================================
 
-require("mini.diff").setup({
-	view = {
-		style = "sign",
-		signs = { add = "┃", change = "┃", delete = "┃" },
-	},
-})
+-- require("mini.diff").setup({
+-- view = {
+-- 	-- style = "sign",
+-- 	-- signs = { add = "┃", change = "┃", delete = "┃" },
+-- 	signs = { add = "+", change = "~", delete = "-" },
+-- },
+-- view = {}
+-- })
 
 -- File Explorer ==============================================================
 
 require("mini.files").setup({
-    content = {
-        prefix = function() end
-    },
+	content = {
+		prefix = function() end,
+	},
 	mappings = {
 		go_in_plus = "<CR>",
 	},
@@ -213,20 +215,20 @@ require("mini.files").setup({
 
 -- Hipatterns =================================================================
 
-local hipatterns = require("mini.hipatterns")
-local words = MiniExtra.gen_highlighter.words
+-- local hipatterns = require("mini.hipatterns")
+-- local words = MiniExtra.gen_highlighter.words
 
-hipatterns.setup({
-	highlighters = {
-		todo = words({ "TODO", "todo" }, "MiniHipatternsTodo"),
-		note = words({ "NOTE", "note" }, "MiniHipatternsNote"),
-		fixme = words({ "FIXME", "fixme" }, "MiniHipatternsFixme"),
-		deprecate = words({ "DEPRECATE", "deprecate" }, "MiniHipatternsFixme"),
-
-		-- Highlight hex color string (#aabbcc) with that color as a background
-		hex_color = hipatterns.gen_highlighter.hex_color(),
-	},
-})
+-- hipatterns.setup({
+-- 	highlighters = {
+-- 		todo = words({ "TODO", "todo" }, "MiniHipatternsTodo"),
+-- 		note = words({ "NOTE", "note" }, "MiniHipatternsNote"),
+-- 		fixme = words({ "FIXME", "fixme" }, "MiniHipatternsFixme"),
+-- 		deprecate = words({ "DEPRECATE", "deprecate" }, "MiniHipatternsFixme"),
+--
+-- 		-- Highlight hex color string (#aabbcc) with that color as a background
+-- 		hex_color = hipatterns.gen_highlighter.hex_color(),
+-- 	},
+-- })
 
 -- Move =======================================================================
 
@@ -263,6 +265,9 @@ require("mini.pairs").setup({
 -- Pickers ====================================================================
 
 require("mini.pick").setup({
+	source = {
+		show = require("mini.pick").default_show,
+	},
 	mappings = {
 		choose_marked = "<C-q>",
 		refine = "<C-o>",

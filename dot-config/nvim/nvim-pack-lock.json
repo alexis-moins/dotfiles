@@ -1,123 +1,59 @@
 {
   "plugins": {
-    "base16-vim": {
-      "rev": "3be3cd82cd31acfcab9a41bad853d9c68d30478d",
-      "src": "https://github.com/chriskempson/base16-vim"
-    },
     "conform.nvim": {
-      "rev": "016802de402556da54c36bd7359b441266b01cdd",
+      "rev": "3b3a6a296e1bb25ae31d7f41db53be7913a3ed82",
       "src": "https://github.com/stevearc/conform.nvim"
     },
     "mason.nvim": {
       "rev": "2a6940af80375532e5e9e7c1f2fc6319a1b7a69d",
       "src": "https://github.com/mason-org/mason.nvim"
     },
-    "mini-git": {
-      "rev": "f1fbf05c28be1b11008033a0644b71d107bed03d",
-      "src": "https://github.com/nvim-mini/mini-git"
-    },
     "mini.ai": {
-      "rev": "c2e6e88a9de01b5aec5c3cffee1277b9ac8a6d69",
+      "rev": "813d10a43d5d4eda4816e6a27eb6bf6250f75ea8",
       "src": "https://github.com/nvim-mini/mini.ai"
     },
-    "mini.bracketed": {
-      "rev": "ee8888fe7eda8a187bd2bfa0a992213451745ecd",
-      "src": "https://github.com/nvim-mini/mini.bracketed"
-    },
-    "mini.clue": {
-      "rev": "c8f246f080d4a7907990199151464978b43c9406",
-      "src": "https://github.com/nvim-mini/mini.clue"
-    },
-    "mini.cmdline": {
-      "rev": "842ae3fe52c49e9724b889790e9d0aaf4110d09a",
-      "src": "https://github.com/nvim-mini/mini.cmdline"
-    },
-    "mini.colors": {
-      "rev": "d1abe1c1374c0d4271049fdcdeb06b832159d796",
-      "src": "https://github.com/nvim-mini/mini.colors"
-    },
     "mini.completion": {
-      "rev": "8a36acb1bf6f927b6b6e35adcf84d82b940743d7",
+      "rev": "cdf8bdff3d98b1ef10dde0a3d4e727358fa89d41",
       "src": "https://github.com/nvim-mini/mini.completion"
     },
     "mini.diff": {
-      "rev": "91d6ce4b7f400439fe761f01a58280f2c0f99c01",
+      "rev": "92385df93f81a0934e50c03615865041bc074b28",
       "src": "https://github.com/nvim-mini/mini.diff"
     },
     "mini.extra": {
-      "rev": "8ed483ebaea4610c4b5e7b0fcc28854225946ddd",
+      "rev": "4384356a18a230de6f4c930a8fc720085c3fa0df",
       "src": "https://github.com/nvim-mini/mini.extra"
     },
     "mini.files": {
-      "rev": "52b6a0ff498edd0755c71c3476b30ba07798989a",
+      "rev": "bf671396edd8b462c98044376582bb3a2ce79a80",
       "src": "https://github.com/nvim-mini/mini.files"
     },
-    "mini.hipatterns": {
-      "rev": "7a79e5f000beb530ade0fa9faec70f01469dbcb3",
-      "src": "https://github.com/nvim-mini/mini.hipatterns"
-    },
-    "mini.hues": {
-      "rev": "78d0922a05f7b92ec40bc24672f7c32a5fb6857f",
-      "src": "https://github.com/nvim-mini/mini.hues"
-    },
-    "mini.icons": {
-      "rev": "eab3e692d796d78ea6ffc978d8a380ff26fcf4e3",
-      "src": "https://github.com/nvim-mini/mini.icons"
-    },
-    "mini.input": {
-      "rev": "c7088fc64948f9c7d0dcd7075e12ab6f3fc62671",
-      "src": "https://github.com/nvim-mini/mini.input"
-    },
     "mini.move": {
-      "rev": "24d9bb2af6b6f747205fb5da0ec51a7d621077d7",
+      "rev": "640f7e3524e4d749d4dcaf1b462d974c3d38bd73",
       "src": "https://github.com/nvim-mini/mini.move"
     },
-    "mini.notify": {
-      "rev": "7e89272723320a059d46faa3b67cf8220675bf21",
-      "src": "https://github.com/nvim-mini/mini.notify"
-    },
     "mini.operators": {
-      "rev": "6b117275fb07fe5cf810b0e18ee50c7ce8a12be4",
+      "rev": "9d6bbc6bd6280e0feec1183ce6606baa076b8ff5",
       "src": "https://github.com/nvim-mini/mini.operators"
     },
     "mini.pairs": {
-      "rev": "eea81afc1b4de898de9bb310c2225f9225fd42b9",
+      "rev": "e332261859814c307e72458222070f84b6d6f4e8",
       "src": "https://github.com/nvim-mini/mini.pairs"
     },
     "mini.pick": {
-      "rev": "406d41308e58486ea5c3352f5821c4cd9992af65",
+      "rev": "da1e0a2ffc88e25a69261624668f11b48268146b",
       "src": "https://github.com/nvim-mini/mini.pick"
     },
-    "mini.snippets": {
-      "rev": "810c9aeb976791e3c329e0f073c82dab70fed8a7",
-      "src": "https://github.com/nvim-mini/mini.snippets"
-    },
-    "mini.splitjoin": {
-      "rev": "ea8c7d0e7d0ab184e8e82b88a777e50277eba744",
-      "src": "https://github.com/nvim-mini/mini.splitjoin"
-    },
-    "mini.statusline": {
-      "rev": "d7133a9a244a8d93ccee42ff37fb9499af5956fb",
-      "src": "https://github.com/nvim-mini/mini.statusline"
-    },
     "mini.surround": {
-      "rev": "c17f9e2b2d685376b8ae7bb2cd8bb51dc7cd6d98",
+      "rev": "77f376bdebb3440ad13bc40b48062b29bccb7577",
       "src": "https://github.com/nvim-mini/mini.surround"
     },
-    "minimalistNVIM": {
-      "rev": "2b50b04cdfd57797940540c51cc63c8c492fb0ac",
-      "src": "https://github.com/rezhaTanuharja/minimalistNVIM"
-    },
-    "neovim": {
-      "rev": "ff483051a47e27d84bdef47703538df1ed9f4a47",
-      "src": "https://github.com/rose-pine/neovim"
-    },
     "nvim-lspconfig": {
-      "rev": "e1c6a5a45d95ad22cf55c874db2ff8ab969556f0",
+      "rev": "06aa01dd2fbc5ae0b0da17789c04d1a2c793e731",
       "src": "https://github.com/neovim/nvim-lspconfig"
     },
     "nvim-treesitter": {
-      "rev": "b706d642dd20d0922e7e92365dc73617f0fdb4ea",
+      "rev": "5cd21b87616e532f40c0dea11ec35b42e3301d17",
       "src": "https://github.com/nvim-treesitter/nvim-treesitter",
       "version": "'main'"
     },
@@ -125,18 +61,6 @@
       "rev": "5c7b0263797dfd1bd6202f2b219f3b53a80b2187",
       "src": "https://github.com/nvim-treesitter/nvim-treesitter-textobjects",
       "version": "'main'"
-    },
-    "rose-pine": {
-      "rev": "ff483051a47e27d84bdef47703538df1ed9f4a47",
-      "src": "https://github.com/rose-pine/neovim"
-    },
-    "warlock": {
-      "rev": "12c7772d35fd6956940d716bb71c9f3855a45a12",
-      "src": "https://github.com/hardselius/warlock"
-    },
-    "zenbones.nvim": {
-      "rev": "8304d8df9b823ff11e103afa62f38c39f534abe6",
-      "src": "git@github.com:zenbones-theme/zenbones.nvim"
     }
   }
 }

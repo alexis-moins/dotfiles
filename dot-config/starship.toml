@@ -2,6 +2,7 @@ format = """
 $git_status\
 $git_state\
 $ocaml\
+$rust\
 $character
 """
 
@@ -135,14 +136,14 @@ disabled = false
 symbol = "󰎙 "
 
 [ocaml]
-format = ' [($version )(\($switch_indicator$switch_name\) )]($style)'
+format = ' [($symbol $version )(\($switch_indicator$switch_name\) )]($style)'
 style = "green"
+symbol = "OCAML"
 
 [rust]
-style = "bg:overlay fg:pine"
-format = " [](fg:overlay)[ $symbol$version ]($style)[](fg:overlay)"
-disabled = false
-symbol = " "
+format = " [$symbol $version]($style)"
+style = "green"
+symbol = "RUST"
 
 [elixir]
 style = "bg:overlay fg:pine"

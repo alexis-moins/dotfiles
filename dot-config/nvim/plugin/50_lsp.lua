@@ -9,6 +9,7 @@ vim.lsp.enable({
 	"ruff",
 	"clangd",
 	"ocamllsp",
+	"rust_analyzer",
 
 	-- Since v3.0.0, the Vue language server requires vtsls to support typescript
 	"vtsls",
@@ -16,7 +17,7 @@ vim.lsp.enable({
 })
 
 -- Enable codelens
-vim.lsp.codelens.enable()
+-- vim.lsp.codelens.enable()
 
 -- Mason ======================================================================
 
