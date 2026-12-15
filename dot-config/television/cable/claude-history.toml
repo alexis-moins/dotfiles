@@ -1,0 +1,41 @@
+# Adapted from alexpasmantier/television PR #1176 (feat(cable): add claude-history).
+# Searches the prompt history of both Claude Code configs (~/.claude = pro,
+# ~/.claude-perso = perso) and resumes the session with the right config.
+# Logic lives in ~/.config/television/scripts/claude-history.sh.
+[metadata]
+name = "claude-history"
+description = "Search Claude Code sessions (pro + perso) and resume its session"
+requirements = ["claude", "jq", "wl-copy"]
+
+# ctrl-s cycles between all projects and the current directory only.
+[source]
+command = [
+  "~/.config/television/scripts/claude-history.sh list",
+  "~/.config/television/scripts/claude-history.sh here",
+]
+display = "{split:\t:4}  {split:\t:6}  {split:\t:5}  {split:\t:7}×  │ {split:\t:0}                                        ⋯  {split:\t:8}"
+output = "{split:\t:0}"
+no_sort = true
+
+[preview]
+command = "~/.config/television/scripts/claude-history.sh preview '{split:\t:6}' {split:\t:2}"
+
+[ui]
+layout = "landscape"
+[ui.preview_panel]
+size = 50
+header = "session {split:\t:2}"
+
+[keybindings]
+enter = "actions:resume"
+ctrl-y = "actions:copy"
+
+[actions.resume]
+description = "Resume the Claude session in its project directory, with its config"
+command = "~/.config/television/scripts/claude-history.sh resume '{split:\t:6}' '{split:\t:1}' {split:\t:2}"
+mode = "execute"
+
+[actions.copy]
+description = "Copy the first prompt of the session to the clipboard"
+command = "~/.config/television/scripts/claude-history.sh copy '{split:\t:6}' {split:\t:2}"
+mode = "fork"

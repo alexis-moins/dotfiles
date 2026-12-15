@@ -1,0 +1,15 @@
+{
+  "model": "opus",
+  "alwaysThinkingEnabled": false,
+  "modelSettings": {
+    "claude-sonnet-5-5": {
+      "effortLevel": "medium"
+    }
+  },
+  "tui": "fullscreen",
+  "verbose": true,
+  "preferredNotifChannel": "notifications_disabled",
+  "autoCompactEnabled": false,
+  "agentPushNotifEnabled": true,
+  "theme": "dark-ansi"
+}

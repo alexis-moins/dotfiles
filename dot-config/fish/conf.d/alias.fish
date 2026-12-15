@@ -12,3 +12,5 @@ alias gR='git-restore'
 alias v='nvim'
 
 alias ni='npm install'
+
+alias claude-perso 'CLAUDE_CONFIG_DIR=$HOME/.claude-perso claude'

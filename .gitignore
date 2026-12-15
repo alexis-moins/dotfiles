@@ -19,3 +19,15 @@ dot-config/fish/fish_variables
 dot-config/herdr/herdr-server.log
 dot-config/herdr/herdr-client.log
 dot-config/herdr/session.json
+
+# fish : fichiers locaux à la machine (non versionnés)
+dot-config/fish/themes/rose-pine-dawn.theme
+dot-config/fish/functions/gen-completions.fish
+dot-config/fish/functions/__gum_rose_pine.fish
+dot-config/fish/functions/update-docker.fish
+dot-config/fish/functions/bundle-dump.fish
+dot-config/fish/functions/git-undo-commit.fish
+dot-config/fish/functions/vd.fish
+dot-config/fish/functions/remove-commit.fish
+dot-config/fish/functions/daily.fish
+dot-config/fish/conf.d/fish_frozen_key_bindings.fish

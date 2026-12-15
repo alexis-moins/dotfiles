@@ -62,7 +62,7 @@ alias b 'bat'
 
 alias nvimrc 'nvim $HOME/.config/nvim/init.lua'
 
-alias daily 'brew update && brew upgrade'
+# alias daily 'brew update && brew upgrade'
 
 # Active a python virtual env
 alias activate 'source (fd --no-ignore --hidden activate.fish)'
