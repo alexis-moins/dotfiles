@@ -1,0 +1,157 @@
+format = """
+$git_status\
+$ocaml\
+$rust\
+$character
+"""
+
+right_format = """
+$directory\
+$git_branch\
+$git_state\
+$jobs\
+"""
+
+#$time\
+
+#
+# Palettes
+#
+
+palette = "neovim"
+
+[palettes.rose-pine-moon]
+overlay = '#393552'
+love = '#eb6f92'
+gold = '#f6c177'
+rose = '#ea9a97'
+pine = '#3e8fb0'
+foam = '#9ccfd8'
+iris = '#c4a7e7'
+
+[palettes.rose-pine-dawn]
+overlay = '#f2e9e1'
+love = '#b4637a'
+gold = '#ea9d34'
+rose = '#d7827e'
+pine = '#286983'
+foam = '#56949f'
+iris = '#907aa9'
+
+[palettes.neovim]
+white = '#c2c2c2'
+red = '#e3968e'
+green = '#8cd69a'
+yellow = '#d8bc71'
+blue = '#7fb8df'
+magenta = '#8e8e8e'
+cyan = '#6bd2d1'
+grey = '#787878'
+black = '#101010'
+
+#
+# Left components
+#
+
+[directory]
+format = "[$path]($style)"
+style = "fg:white"
+truncation_length = 2
+# truncation_symbol = "…"
+
+# [directory.substitutions]
+# Documents = "󰈙"
+# Downloads = " "
+# Music = " "
+# Pictures = " "
+
+[git_branch]
+format = " [ $branch ]($style)"
+style = "fg:black bg:white"
+symbol = ""
+
+[git_state]
+format = " [$state( $progress_count/$progress_total)]($style)"
+style = "fg:red"
+
+[git_status]
+format = ' [($all_status)( $ahead_behind)]($style)'
+style = "fg:grey"
+# up_to_date = '[✓](bg:overlay fg:iris)'
+untracked = '…${count}'
+stashed = '#${count}'
+modified = '~${count}'
+renamed = '*${count}'
+deleted = '-${count}'
+staged = '+${count}'
+ahead = '↑${count}'
+diverged = '↑${ahead_count}↓${behind_count}'
+behind = '↓${count}'
+
+[character]
+# ❯ or ➜
+success_symbol = " [\\$](fg:white)"
+error_symbol = " [\\$](fg:white)"
+vimcmd_symbol = " [:](fg:white)"
+vimcmd_visual_symbol = " [:](fg:white)"
+
+#
+# Right components
+#
+
+[cmd_duration]
+format = " [](fg:overlay)[ $duration ]($style)[](fg:overlay)"
+style = "bg:overlay fg:love"
+min_time = 3_000
+
+[jobs]
+format = " [$symbol$number]($style)"
+style = "fg:grey"
+number_threshold = 1
+# symbol = "⟲"
+symbol = "^"
+
+[time]
+disabled = false
+format = " [](fg:overlay)[ $time 󰴈 ]($style)[](fg:overlay)"
+style = "bg:overlay fg:rose"
+time_format = "%H:%M"
+use_12hr = false
+
+#
+# Languages
+#
+
+[python]
+style = "bg:overlay fg:pine"
+# format = '#[(($virtualenv-)$version )]($style)'
+format = " [](fg:overlay)[ $symbol$version ]($style)[](fg:overlay)"
+disabled = false
+symbol = 'PYTHON '
+
+[nodejs]
+format = " [$symbol $version]($style)"
+style = "green"
+symbol = "NODE"
+
+[ocaml]
+format = ' [($symbol $version )(\($switch_indicator$switch_name\) )]($style)'
+style = "green"
+symbol = "OCAML"
+
+[rust]
+format = " [$symbol $version]($style)"
+style = "green"
+symbol = "RUST"
+
+[elixir]
+style = "bg:overlay fg:pine"
+format = " [](fg:overlay)[ $symbol$version ]($style)[](fg:overlay)"
+disabled = false
+symbol = " "
+
+[golang]
+style = "bg:overlay fg:pine"
+format = " [](fg:overlay)[ $symbol$version ]($style)[](fg:overlay)"
+disabled = false
+symbol = " "

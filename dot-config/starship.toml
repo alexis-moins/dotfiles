@@ -1,158 +1,146 @@
-format = """
-$git_status\
-$git_state\
-$ocaml\
-$rust\
-$character
-"""
+# « Signal » : prompt minimal en niveaux de gris, ligne vide entre les prompts.
+#
+#   (*bruce-ml) +1 ~2 -1 ?3 $                          lib main  12s
+#
+#   (*.venv) ~1 & $                                 lib main  exit 127
+#
+# - Gauche, ce qui change pendant que tu travailles :
+#   environnements, changements git avec leur nombre, jobs, puis « $ »
+#   (« : » en mode commande vi). Le $ est gris foncé au repos et devient
+#   blanc gras après une erreur.
+#     (*nom) environnement actif : virtualenv Python, switch opam local,
+#            (*direnv) si un .envrc est chargé, (*direnv !) s'il est bloqué
+#     +  indexé          ~  modifié        -  supprimé       *  renommé
+#     t  type changé     ?  non suivi      #  remisé (stash)
+#     ^  à pousser       v  à tirer        !  conflit (bloc inversé)
+# - Droite, où tu es : le dossier courant, la branche, puis rebase/merge en
+#   bloc inversé, la durée si > 3 s et le code de sortie s'il est non nul.
+#
+# Transience (activée dans config.fish) : dans l'historique, les prompts
+# passés se réduisent à « $ commande ».
+#
+# Gris (couleurs ANSI de la palette Ghostty) :
+#   inversé bright-white : conflit, rebase/merge
+#   bright-white #ffffff : $ après une erreur, code de sortie, divergence
+#   white        #c2c2c2 : dossier courant, indexé, ^ v, durée, environnements
+#   red          #969696 : modifié, supprimé, renommé, type changé, jobs
+#   blue         #828282 : branche
+#   bright-black #6c6c6c : $ au repos, non suivi, remisé, (* )
 
-right_format = """
-$directory\
-$git_branch\
-$jobs\
-"""
-
-#$time\
+format = "$direnv$python$nodejs$ocaml$rust$golang$elixir$git_status$jobs$character"
+right_format = "$directory$git_branch$git_state$cmd_duration$status"
+add_newline = true
 
 #
-# Palettes
+# Gauche : chaque élément porte son espacement de fin
 #
 
-palette = "neovim"
+# Environnements actifs seulement, sous la forme (*nom) : le * dit
+# « environnement », le nom est en clair. Rien ne s'affiche sinon.
 
-[palettes.rose-pine-moon]
-overlay = '#393552'
-love = '#eb6f92'
-gold = '#f6c177'
-rose = '#ea9a97'
-pine = '#3e8fb0'
-foam = '#9ccfd8'
-iris = '#c4a7e7'
+# direnv : (*direnv) quand un .envrc est chargé, (*direnv !) s'il est bloqué.
+[direnv]
+disabled = false
+format = "[\\(*](bright-black)[direnv](white)[$allowed$loaded](bold bright-white)[\\)](bright-black) "
+allowed_msg = ""
+loaded_msg = ""
+unloaded_msg = ""
+not_allowed_msg = " !"
+denied_msg = " denied"
 
-[palettes.rose-pine-dawn]
-overlay = '#f2e9e1'
-love = '#b4637a'
-gold = '#ea9d34'
-rose = '#d7827e'
-pine = '#286983'
-foam = '#56949f'
-iris = '#907aa9'
+# Python : seulement quand un virtualenv est activé.
+[python]
+format = "[\\(*](bright-black)[$virtualenv](white)[\\)](bright-black) "
+detect_extensions = []
+detect_files = []
+detect_folders = []
 
-[palettes.neovim]
-white = '#c2c2c2'
-red = '#e3968e'
-green = '#8cd69a'
-yellow = '#d8bc71'
-blue = '#7fb8df'
-magenta = '#8e8e8e'
-cyan = '#6bd2d1'
-grey = '#787878'
-# bg = '#101010'
+# OCaml : seulement dans un projet qui a son propre switch opam (_opam).
+[ocaml]
+format = "[\\(*](bright-black)[$switch_name](white)[\\)](bright-black) "
+detect_extensions = []
+detect_files = []
+detect_folders = ["_opam"]
+
+# Pas d'environnement à activer : masqués.
+[nodejs]
+disabled = true
+
+[rust]
+disabled = true
+
+[golang]
+disabled = true
+
+[elixir]
+disabled = true
+
+# Changements git : une marque et un nombre par type.
+[git_status]
+format = "($conflicted$staged$modified$deleted$renamed$typechanged$untracked$stashed$ahead_behind)"
+conflicted = "[ !${count} ](bold black bg:bright-white) "
+staged = "[+${count}](white) "
+modified = "[~${count}](red) "
+deleted = "[-${count}](red) "
+renamed = "[*${count}](red) "
+typechanged = "[t${count}](red) "
+untracked = "[?${count}](bright-black) "
+stashed = "[#${count}](bright-black) "
+ahead = "[^${count}](white) "
+behind = "[v${count}](white) "
+diverged = "[^${ahead_count}v${behind_count}](bold bright-white) "
+up_to_date = ""
+
+[jobs]
+format = "[&]($style) "
+style = "red"
+symbol = ""
+number_threshold = 1
+
+[character]
+format = "$symbol "
+success_symbol = "[\\$](bright-black)"
+error_symbol = "[\\$](bold bright-white)"
+vimcmd_symbol = "[:](bright-black)"
+vimcmd_visual_symbol = "[:](white)"
+vimcmd_replace_symbol = "[:](white)"
 
 #
-# Left components
+# Droite : dossier, branche, puis les alertes
 #
 
 [directory]
 format = "[$path]($style)"
-style = "fg:white"
-truncation_length = 2
-truncation_symbol = "…"
-
-[directory.substitutions]
-Documents = "󰈙"
-Downloads = " "
-Music = " "
-Pictures = " "
+repo_root_format = "[$repo_root$path]($style)"
+style = "white"
+truncation_length = 1
+truncation_symbol = ""
+truncate_to_repo = false
+home_symbol = "~"
 
 [git_branch]
-format = " [ $branch ]($style)"
-style = "fg:#101010 bg:green"
-symbol = ""
+format = " [$branch]($style)"
+style = "blue"
+truncation_length = 24
+truncation_symbol = "…"
 
 [git_state]
-format = " [](fg:overlay)[ $state( $progress_count/$progress_total) ]($style)[](fg:overlay)"
-style = "bg:overlay fg:gold"
-
-[git_status]
-format = ' [($all_status)( $ahead_behind)]($style)'
-style = "fg:grey"
-# up_to_date = '[✓](bg:overlay fg:iris)'
-untracked = '…${count}'
-stashed = '#${count}'
-modified = '~${count}'
-renamed = '*${count}'
-deleted = '-${count}'
-staged = '[+${count}](fg:green)'
-ahead = '[↑${count}](fg:pine)'
-diverged = '[↑${ahead_count}](bg:overlay fg:foam)[↓${behind_count}](bg:overlay fg:rose)'
-behind = '[↓${count}](bg:overlay fg:rose)'
-
-[character]
-# ❯ or ➜
-success_symbol = " [\\$](fg:white)"
-error_symbol = " [\\$](fg:white)"
-vimcmd_symbol = " [:](fg:white)"
-vimcmd_visual_symbol = " [:](fg:white)"
-
-#
-# Right components
-#
+format = " [ $state( $progress_count/$progress_total) ]($style)"
+style = "bold black bg:bright-white"
+rebase = "REBASE"
+merge = "MERGE"
+revert = "REVERT"
+cherry_pick = "PICK"
+bisect = "BISECT"
+am = "AM"
+am_or_rebase = "AM/REBASE"
 
 [cmd_duration]
-format = " [](fg:overlay)[ $duration ]($style)[](fg:overlay)"
-style = "bg:overlay fg:love"
+format = "  [$duration]($style)"
+style = "white"
 min_time = 3_000
 
-[jobs]
-format = " [$symbol$number]($style)"
-style = "fg:grey"
-number_threshold = 1
-# symbol = "⟲"
-symbol = "^"
-
-[time]
+[status]
 disabled = false
-format = " [](fg:overlay)[ $time 󰴈 ]($style)[](fg:overlay)"
-style = "bg:overlay fg:rose"
-time_format = "%H:%M"
-use_12hr = false
-
-#
-# Languages
-#
-
-[python]
-style = "bg:overlay fg:pine"
-# format = '#[(($virtualenv-)$version )]($style)'
-format = " [](fg:overlay)[ $symbol$version ]($style)[](fg:overlay)"
-disabled = false
-symbol = ' '
-
-[nodejs]
-style = "bg:overlay fg:pine"
-format = " [](fg:overlay)[ $symbol$version ]($style)[](fg:overlay)"
-disabled = false
-symbol = "󰎙 "
-
-[ocaml]
-format = ' [($symbol $version )(\($switch_indicator$switch_name\) )]($style)'
-style = "green"
-symbol = "OCAML"
-
-[rust]
-format = " [$symbol $version]($style)"
-style = "green"
-symbol = "RUST"
-
-[elixir]
-style = "bg:overlay fg:pine"
-format = " [](fg:overlay)[ $symbol$version ]($style)[](fg:overlay)"
-disabled = false
-symbol = " "
-
-[golang]
-style = "bg:overlay fg:pine"
-format = " [](fg:overlay)[ $symbol$version ]($style)[](fg:overlay)"
-disabled = false
-symbol = " "
+format = "  [exit $status]($style)"
+style = "bold bright-white"

@@ -14,6 +14,16 @@ end
 # Use sarship prompt
 type -qf starship && starship init fish | source
 
+# Transience : dans l'historique, les prompts passés se réduisent à « $ commande ».
+# La ligne vide reproduit add_newline, pour garder l'espace entre les prompts.
+if type -qf starship
+    function starship_transient_prompt_func
+        echo
+        starship module character $argv
+    end
+    enable_transience
+end
+
 # Initialize the z jump command
 type -qf zoxide && zoxide init fish | source
 
