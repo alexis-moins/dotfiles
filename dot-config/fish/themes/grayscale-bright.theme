@@ -1,0 +1,83 @@
+# name: 'grayscale-bright'
+# Palette du colorscheme Neovim grayscale-bright : le clair inverse la luminosité
+# du sombre. fish bascule tout seul selon fish_terminal_color_theme.
+
+[light]
+# preferred_background: efefef
+fish_color_autosuggestion 878787
+fish_color_cancel 3d3d3d
+fish_color_command 000000
+fish_color_comment 878787
+fish_color_cwd 3d3d3d
+fish_color_cwd_root 3d3d3d
+fish_color_end 3d3d3d
+fish_color_error 3d3d3d
+fish_color_escape 3d3d3d
+fish_color_gray 3d3d3d
+fish_color_history_current 3d3d3d
+fish_color_host 3d3d3d
+fish_color_host_remote 3d3d3d
+fish_color_keyword 3d3d3d
+fish_color_normal 3d3d3d
+fish_color_operator 3d3d3d
+fish_color_option 3d3d3d
+fish_color_param 3d3d3d
+fish_color_quote 3d3d3d
+fish_color_redirection 3d3d3d
+fish_color_search_match --reverse
+fish_color_selection --reverse
+fish_color_status 3d3d3d
+fish_color_user 3d3d3d
+fish_pager_color_background
+fish_pager_color_completion 3d3d3d
+fish_pager_color_description 3d3d3d
+fish_pager_color_prefix 3d3d3d
+fish_pager_color_progress 3d3d3d
+fish_pager_color_secondary_background
+fish_pager_color_secondary_completion 3d3d3d
+fish_pager_color_secondary_description 3d3d3d
+fish_pager_color_secondary_prefix 3d3d3d
+fish_pager_color_selected_background --reverse
+fish_pager_color_selected_completion 3d3d3d
+fish_pager_color_selected_description 3d3d3d
+fish_pager_color_selected_prefix 3d3d3d
+
+[dark]
+# preferred_background: 101010
+fish_color_autosuggestion 787878
+fish_color_cancel c2c2c2
+fish_color_command ffffff
+fish_color_comment 787878
+fish_color_cwd c2c2c2
+fish_color_cwd_root c2c2c2
+fish_color_end c2c2c2
+fish_color_error c2c2c2
+fish_color_escape c2c2c2
+fish_color_gray c2c2c2
+fish_color_history_current c2c2c2
+fish_color_host c2c2c2
+fish_color_host_remote c2c2c2
+fish_color_keyword c2c2c2
+fish_color_normal c2c2c2
+fish_color_operator c2c2c2
+fish_color_option c2c2c2
+fish_color_param c2c2c2
+fish_color_quote c2c2c2
+fish_color_redirection c2c2c2
+fish_color_search_match --reverse
+fish_color_selection --reverse
+fish_color_status c2c2c2
+fish_color_user c2c2c2
+fish_pager_color_background
+fish_pager_color_completion c2c2c2
+fish_pager_color_description c2c2c2
+fish_pager_color_prefix c2c2c2
+fish_pager_color_progress c2c2c2
+fish_pager_color_secondary_background
+fish_pager_color_secondary_completion c2c2c2
+fish_pager_color_secondary_description c2c2c2
+fish_pager_color_secondary_prefix c2c2c2
+fish_pager_color_selected_background --reverse
+fish_pager_color_selected_completion c2c2c2
+fish_pager_color_selected_description c2c2c2
+fish_pager_color_selected_prefix c2c2c2
