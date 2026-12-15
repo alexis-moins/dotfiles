@@ -62,28 +62,25 @@ limit_content() {
   printf '%s' "$content"
 }
 
-BUBBLE_BG='0'  # palette 0  = #393552
-BUBBLE_OPEN=$'\xee\x82\xb6'  # U+E0B6
-BUBBLE_CLOSE=$'\xee\x82\xb4'  # U+E0B4
+BUBBLE_BG='0'  # palette 0  = fond du terminal
 
+# Un bloc : le contenu entouré d'une espace, sans caractères de bulle.
 bubble() {
   local content="$1"
   local fg="$2"
-  printf '\033[38;5;%sm%s\033[48;5;%sm\033[38;5;%sm %s \033[0m\033[38;5;%sm%s\033[0m' \
-    "$BUBBLE_BG" "$BUBBLE_OPEN" "$BUBBLE_BG" "$fg" "$content" "$BUBBLE_BG" "$BUBBLE_CLOSE"
+  printf '\033[48;5;%sm\033[38;5;%sm %s \033[0m' "$BUBBLE_BG" "$fg" "$content"
 }
 
 # Same as bubble(), but content is passed pre-colored (with embedded ANSI codes,
 # already resolved to real escape bytes); the content is printed as-is.
 bubble_raw() {
   local content="$1"
-  printf '\033[38;5;%sm%s\033[48;5;%sm %s \033[0m\033[38;5;%sm%s\033[0m' \
-    "$BUBBLE_BG" "$BUBBLE_OPEN" "$BUBBLE_BG" "$content" "$BUBBLE_BG" "$BUBBLE_CLOSE"
+  printf '\033[48;5;%sm %s \033[0m' "$BUBBLE_BG" "$content"
 }
 
 MODEL_FG='6'   # palette 6  = #ea9a97
 EFFORT_FG='4'  # palette 4  = #9ccfd8
-model_content=$(printf '\033[38;5;%sm󰴈 %s\033[0m\033[48;5;%sm' "$MODEL_FG" "$model" "$BUBBLE_BG")
+model_content=$(printf '\033[38;5;%sm%s\033[0m\033[48;5;%sm' "$MODEL_FG" "$model" "$BUBBLE_BG")
 if [ -n "$effort" ]; then
   effort_content=$(printf '\033[38;5;%sm(%s)\033[0m\033[48;5;%sm' "$EFFORT_FG" "$effort" "$BUBBLE_BG")
   model_content="$model_content $effort_content"
@@ -112,6 +109,10 @@ fi
 # jq counts codepoints, so the width stays correct regardless of the locale
 # bash happens to run under (${#var} would count bytes without a UTF-8 locale).
 width=$(printf '%s' "$line" | sed $'s/\033\[[0-9;]*m//g' | jq -Rrs 'length')
+# Sans COLUMNS, on demande la largeur au terminal de contrôle, s'il y en a un.
+if [ -z "$COLUMNS" ]; then
+  COLUMNS=$( (stty size </dev/tty) 2>/dev/null | cut -d' ' -f2)
+fi
 pad=0
 if [ -n "$COLUMNS" ] && [ "$COLUMNS" -gt "$((width + 1))" ]; then
   pad=$((COLUMNS - width - 1))
