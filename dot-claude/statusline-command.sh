@@ -91,7 +91,16 @@ five_reset=$(echo "$input" | jq -r '.rate_limits.five_hour.resets_at // empty')
 week=$(echo "$input" | jq -r '.rate_limits.seven_day.used_percentage // empty')
 week_reset=$(echo "$input" | jq -r '.rate_limits.seven_day.resets_at // empty')
 
-line=$(printf '%s %s' "$(bubble_raw "$model_content")" "$(bubble_raw "$(labeled_content 'Contexte' "$ctx")")")
+# Dossier courant de la session, avec ~ pour le dossier personnel.
+cwd=$(echo "$input" | jq -r '.workspace.current_dir // .cwd // empty')
+[ -z "$cwd" ] && cwd=$PWD
+case "$cwd" in
+  "$HOME") cwd='~' ;;
+  "$HOME"/*) cwd="~${cwd#"$HOME"}" ;;
+esac
+CWD_FG='7'     # palette 7  = texte du terminal
+
+line=$(printf '%s %s %s' "$(bubble "$cwd" "$CWD_FG")" "$(bubble_raw "$model_content")" "$(bubble_raw "$(labeled_content 'Contexte' "$ctx")")")
 
 five_content=$(limit_content '5h' "$five" "$five_reset")
 [ -n "$five_content" ] && line="$line $(bubble_raw "$five_content")"
