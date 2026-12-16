@@ -127,4 +127,6 @@ if [ -n "$COLUMNS" ] && [ "$COLUMNS" -gt "$((width + 1))" ]; then
   pad=$((COLUMNS - width - 1))
 fi
 
-printf '%*s%s\n' "$pad" '' "$line"
+# Claude Code retire les espaces en tête de ligne : on commence par un code
+# ANSI invisible (reset) pour que le remplissage soit conservé.
+printf '\033[0m%*s%s\n' "$pad" '' "$line"
