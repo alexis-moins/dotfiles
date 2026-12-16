@@ -11,7 +11,7 @@ help:
 .PHONY: help stow unstow check dump install update
 
 stow:
-	stow --target="${HOME}" --verbose --dotfiles .
+	stow --target="${HOME}" --verbose --dotfiles --adopt .
 
 unstow:
 	stow --verbose --dotfiles --delete --target="${HOME}" .
