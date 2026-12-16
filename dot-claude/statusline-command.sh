@@ -91,16 +91,7 @@ five_reset=$(echo "$input" | jq -r '.rate_limits.five_hour.resets_at // empty')
 week=$(echo "$input" | jq -r '.rate_limits.seven_day.used_percentage // empty')
 week_reset=$(echo "$input" | jq -r '.rate_limits.seven_day.resets_at // empty')
 
-# Dossier courant de la session, avec ~ pour le dossier personnel.
-cwd=$(echo "$input" | jq -r '.workspace.current_dir // .cwd // empty')
-[ -z "$cwd" ] && cwd=$PWD
-case "$cwd" in
-  "$HOME") cwd='~' ;;
-  "$HOME"/*) cwd="~${cwd#"$HOME"}" ;;
-esac
-CWD_FG='7'     # palette 7  = texte du terminal
-
-line=$(printf '%s %s %s' "$(bubble "$cwd" "$CWD_FG")" "$(bubble_raw "$model_content")" "$(bubble_raw "$(labeled_content 'Contexte' "$ctx")")")
+line=$(printf '%s %s' "$(bubble_raw "$model_content")" "$(bubble_raw "$(labeled_content 'Contexte' "$ctx")")")
 
 five_content=$(limit_content '5h' "$five" "$five_reset")
 [ -n "$five_content" ] && line="$line $(bubble_raw "$five_content")"
@@ -111,22 +102,4 @@ week_content=$(limit_content '7d' "$week" "$week_reset")
 if [ -z "$five_content" ] && [ -z "$week_content" ]; then
   line="$line $(bubble 'Credit: n/a' "$RESET_FG")"
 fi
-
-# Right-align: Claude Code exports COLUMNS with the terminal width (it captures
-# our stdout, so tput cannot see the real size). Pad on the left with the
-# difference between the terminal width and the visible (ANSI-stripped) length.
-# jq counts codepoints, so the width stays correct regardless of the locale
-# bash happens to run under (${#var} would count bytes without a UTF-8 locale).
-width=$(printf '%s' "$line" | sed $'s/\033\[[0-9;]*m//g' | jq -Rrs 'length')
-# Sans COLUMNS, on demande la largeur au terminal de contrôle, s'il y en a un.
-if [ -z "$COLUMNS" ]; then
-  COLUMNS=$( (stty size </dev/tty) 2>/dev/null | cut -d' ' -f2)
-fi
-pad=0
-if [ -n "$COLUMNS" ] && [ "$COLUMNS" -gt "$((width + 1))" ]; then
-  pad=$((COLUMNS - width - 1))
-fi
-
-# Claude Code retire les espaces en tête de ligne : on commence par un code
-# ANSI invisible (reset) pour que le remplissage soit conservé.
-printf '\033[0m%*s%s\n' "$pad" '' "$line"
+printf '%s\n' "$line"
