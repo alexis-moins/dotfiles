@@ -10,9 +10,9 @@
 --wrap='never'
 --tabs='4'
 
-# Specify desired highlighting theme (e.g. "TwoDark"). Run `bat --list-themes`
-# for a list of all available themes
---theme="Rose-Pine-Moon"
+# Palette du terminal (grayscale-bright dans Ghostty) : suit le thème clair/sombre,
+# comme delta, sans dépendre de la détection de bat (qui échoue dans un pipe).
+--theme="ansi"
 --color=always
 
 # Enable this to use italic text on the terminal. This is not supported on all

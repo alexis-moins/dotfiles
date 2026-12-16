@@ -21,7 +21,5 @@
     }
   },
   "tui": "fullscreen",
-  "theme": "dark-ansi",
-  "preferredNotifChannel": "notifications_disabled",
-  "agentPushNotifEnabled": true,
+  "theme": "dark-ansi"
 }

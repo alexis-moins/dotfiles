@@ -18,16 +18,29 @@
     navigate = true
     file-modified-label = "~"
 
-    syntax-theme = Rose-Pine-Moon
+    # Coloration avec la palette du terminal (grayscale-bright dans Ghostty) : elle
+    # suit déjà le thème clair/sombre. Les fonds de diff, eux, viennent de la feature
+    # grayscale-dark ou grayscale-light, que fish choisit via DELTA_FEATURES
+    # (conf.d/delta.fish). Valeurs reprises de DiffAdd/DiffDelete dans Neovim.
+    syntax-theme = ansi
 
-    plus-style = syntax "#3b4456"
-    minus-style = syntax "#4b3148"
+[delta "grayscale-dark"]
+    dark = true
+    plus-style = syntax "#222222"
+    minus-style = syntax "#161616"
+    plus-emph-style = "#cecece" ul "#3a3a3a"
+    minus-emph-style = "#969696" ul "#2a2a2a"
+    line-numbers-plus-style = "#aeaeae"
+    line-numbers-minus-style = "#969696"
 
-    line-numbers-plus-style = "#9ccfd8"
-    line-numbers-minus-style = "#eb6f92"
-
-    plus-emph-style = "#9ccfd8" ul "#3b4456"
-    minus-emph-style = "#eb6f92" ul "#4b3148"
+[delta "grayscale-light"]
+    light = true
+    plus-style = syntax "#dddddd"
+    minus-style = syntax "#e9e9e9"
+    plus-emph-style = "#313131" ul "#c5c5c5"
+    minus-emph-style = "#696969" ul "#d5d5d5"
+    line-numbers-plus-style = "#515151"
+    line-numbers-minus-style = "#696969"
 
 [diff]
     colorMoved = default
